@@ -1,0 +1,110 @@
+<section class="ewaste-page">
+
+  <div class="ewaste-container">
+
+    <!-- LEFT CONTENT -->
+
+    <div class="ewaste-content">
+
+      <span class="ewaste-badge">
+        ⚡ Smart E-Waste Collection
+      </span>
+
+      <h1>
+        Recycle Your <span>E-Waste</span>
+        Responsibly
+      </h1>
+
+      <p class="ewaste-desc">
+        Schedule safe doorstep pickup for electronic waste.
+        Citizens receive compensation after successful
+        collection while ensuring eco-friendly recycling.
+      </p>
+
+      <div class="feature-grid">
+
+        <div class="feature-card">
+          <h3>💰 Earn Rewards</h3>
+
+          <p>
+            Get compensation credited after
+            successful e-waste pickup.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h3>♻ Certified Recycling</h3>
+
+          <p>
+            All e-waste is processed through
+            authorized recycling partners.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT FORM -->
+
+    <div class="pickup-card">
+
+      <h2>Schedule Pickup</h2>
+
+      <!-- Alerts -->
+      <div *ngIf="successMsg" class="alert alert-success" style="background: #dcfce7; color: #15803d; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9rem;">
+        {{ successMsg }}
+      </div>
+      <div *ngIf="errorMsg" class="alert alert-danger" style="background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9rem;">
+        {{ errorMsg }}
+      </div>
+
+      <form (submit)="bookPickup($event)">
+
+        <div class="input-box">
+          <label>Pickup Date</label>
+          <input type="date" name="pickupDate" [(ngModel)]="pickupDate" required>
+        </div>
+
+        <div class="input-box">
+          <label>Time Slot</label>
+
+          <select name="timeSlot" [(ngModel)]="timeSlot">
+            <option value="Morning (8 AM - 12 PM)">Morning (8 AM - 12 PM)</option>
+            <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+            <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+          </select>
+        </div>
+
+        <div class="input-box">
+          <label>E-Waste Type</label>
+
+          <input
+            type="text"
+            name="wasteType"
+            [(ngModel)]="wasteType"
+            required
+            placeholder="Laptop, Mobile, Battery...">
+        </div>
+
+        <div class="input-box">
+          <label>Pickup Address</label>
+
+          <textarea
+            name="address"
+            [(ngModel)]="address"
+            required
+            placeholder="Enter your address"></textarea>
+        </div>
+
+        <button type="submit" class="pickup-btn" [disabled]="loading">
+          {{ loading ? 'Scheduling...' : 'Book Pickup' }}
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>

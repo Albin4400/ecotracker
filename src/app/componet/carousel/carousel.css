@@ -1,0 +1,26 @@
+/* Carousel Main */
+.carousel {
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+/* Carousel Image */
+.carousel-img {
+  height: 50vh;
+  object-fit: cover;
+  filter: brightness(80%);
+}
+
+/* Caption */
+.carousel-caption {
+  bottom: 20%;
+}
+
+
+
+/* Remove Arrow Background */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  display: none;
+}

@@ -1,0 +1,254 @@
+<section class="geoclean">
+
+  <div class="geoclean-container">
+
+    <!-- Left Side Content -->
+
+    <div class="geoclean-content">
+
+      <span class="badge">📍 GeoClean</span>
+
+      <h1>
+        Report Waste.
+        <span>Get It Cleaned.</span>
+      </h1>
+
+      <p class="description">
+        Spotted illegal dumping on a road, park, beach, or any public space?
+        Capture the location, snap a photo, and submit — a driver will be
+        assigned to clean it up instantly.
+      </p>
+
+      <div class="feature-list">
+
+        <div class="feature-card">
+          <span>📸</span>
+          <div>
+            <h3>Capture &amp; Report</h3>
+            <p>Upload a photo of the waste and describe its location.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <span>📍</span>
+          <div>
+            <h3>Automatic GeoTag</h3>
+            <p>GeoClean captures GPS coordinates for pinpoint accuracy.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <span>🚛</span>
+          <div>
+            <h3>Driver Dispatched</h3>
+            <p>Admin assigns the nearest available driver to clean up ASAP.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <span>♻️</span>
+          <div>
+            <h3>Track Status</h3>
+            <p>Monitor your cleanup request from pending to completed.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Right Side Form -->
+
+    <div class="report-card">
+
+      <h2>🗺️ GeoClean Request</h2>
+
+      <!-- Alerts -->
+      <div *ngIf="successMsg" class="alert-box alert-success">
+        ✅ {{ successMsg }}
+      </div>
+      <div *ngIf="errorMsg" class="alert-box alert-danger">
+        ⚠️ {{ errorMsg }}
+      </div>
+
+      <!-- Success tracking view -->
+      <div *ngIf="submitted" class="tracking-panel">
+        <div class="tracking-icon">🎉</div>
+        <h3>Request Submitted!</h3>
+        <p>Your GeoClean cleanup request has been created. A driver will be dispatched by the admin shortly.</p>
+
+        <div class="tracking-steps">
+          <div class="step done">
+            <span class="step-icon">✅</span>
+            <div>
+              <strong>Report Submitted</strong>
+              <small>Waste location reported</small>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step active">
+            <span class="step-icon">⏳</span>
+            <div>
+              <strong>Awaiting Assignment</strong>
+              <small>Admin reviewing your request</small>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <span class="step-icon">🚛</span>
+            <div>
+              <strong>Driver Dispatched</strong>
+              <small>Collection team en route</small>
+            </div>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <span class="step-icon">♻️</span>
+            <div>
+              <strong>Area Cleaned</strong>
+              <small>Job completed</small>
+            </div>
+          </div>
+        </div>
+
+        <button class="submit-btn" (click)="resetForm()">
+          📍 Submit Another Report
+        </button>
+      </div>
+
+      <!-- Form -->
+      <form *ngIf="!submitted" (submit)="onSubmit($event)">
+
+        <div class="input-group">
+          <label>Your Name</label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="name"
+            placeholder="Enter your name">
+        </div>
+
+        <div class="input-group">
+          <label>Waste Category</label>
+          <select name="category" [(ngModel)]="category">
+            <option value="Plastic Waste">🗑️ Plastic Waste</option>
+            <option value="E-Waste">💻 E-Waste</option>
+            <option value="Mixed Waste">🗃️ Mixed Waste</option>
+            <option value="Organic Waste">🌿 Organic Waste</option>
+            <option value="Construction Debris">🧱 Construction Debris</option>
+            <option value="Hazardous Waste">☣️ Hazardous Waste</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Urgency Level</label>
+          <div class="urgency-grid">
+            <label
+              class="urgency-option"
+              [class.selected]="urgency === 'Low'"
+              (click)="urgency = 'Low'">
+              <span>🟢</span> Low
+            </label>
+            <label
+              class="urgency-option"
+              [class.selected]="urgency === 'Medium'"
+              (click)="urgency = 'Medium'">
+              <span>🟡</span> Medium
+            </label>
+            <label
+              class="urgency-option"
+              [class.selected]="urgency === 'High'"
+              (click)="urgency = 'High'">
+              <span>🟠</span> High
+            </label>
+            <label
+              class="urgency-option"
+              [class.selected]="urgency === 'Critical'"
+              (click)="urgency = 'Critical'">
+              <span>🔴</span> Critical
+            </label>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Location Description *</label>
+          <input
+            type="text"
+            name="location"
+            [(ngModel)]="location"
+            required
+            placeholder="e.g. Near City Hall, Main Road junction...">
+        </div>
+
+        <div class="input-group" *ngIf="geotag">
+          <label>📡 GPS Coordinates Captured</label>
+          <input
+            type="text"
+            name="geotag"
+            [(ngModel)]="geotag"
+            readonly
+            class="geotag-input">
+        </div>
+
+        <div class="input-group">
+          <label>Upload Waste Photo (Optional)</label>
+          <div class="file-upload-zone" (click)="fileInput.click()" [class.has-file]="imagePreview">
+            <input
+              #fileInput
+              type="file"
+              accept="image/*"
+              (change)="onImageSelected($event)"
+              style="display:none">
+            <div *ngIf="!imagePreview" class="upload-placeholder">
+              <span>📷</span>
+              <p>Click to upload photo</p>
+              <small>JPG, PNG up to 5MB</small>
+            </div>
+            <div *ngIf="imagePreview" class="upload-preview">
+              <img [src]="imagePreview" alt="Waste photo preview">
+              <button type="button" class="remove-img" (click)="removeImage($event)">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Additional Notes</label>
+          <textarea
+            name="notes"
+            [(ngModel)]="notes"
+            placeholder="Describe the waste situation, nearby landmarks, access issues..."></textarea>
+        </div>
+
+        <button
+          type="button"
+          class="location-btn"
+          (click)="captureLocation()"
+          [disabled]="captureLoading">
+          {{ captureLoading ? '📡 Locating...' : '📍 Capture My GPS Location' }}
+        </button>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="loading">
+          {{ loading ? '⏳ Submitting...' : '🚛 Create Cleanup Request' }}
+        </button>
+
+        <div class="status-box">
+          <h4>🔄 How It Works</h4>
+          <ul>
+            <li>📸 You report the waste with photo &amp; location</li>
+            <li>📍 GPS coordinates auto-attached to request</li>
+            <li>👨‍💼 Admin reviews and assigns a driver</li>
+            <li>🚛 Driver is dispatched to your location</li>
+            <li>♻️ Area cleaned and status updated</li>
+          </ul>
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,232 @@
+<div class="driver-dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <h2>🚛 EcoTrack</h2>
+
+    <div class="driver-profile">
+      <div class="avatar">{{ driverName.charAt(0).toUpperCase() }}</div>
+      <div>
+        <strong>{{ driverName }}</strong>
+        <span class="role-badge">Driver</span>
+      </div>
+    </div>
+
+    <ul>
+      <li [class.active]="activeTab === 'all'" (click)="switchTab('all')">📋 All Tasks</li>
+      <li [class.active]="activeTab === 'geoclean'" (click)="switchTab('geoclean')">
+        🗺️ GeoClean Tasks
+        <span *ngIf="stats.geoclean > 0" class="badge-count">{{ stats.geoclean }}</span>
+      </li>
+      <li (click)="logout()">🚪 Logout</li>
+    </ul>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="header">
+      <div>
+        <h1>{{ activeTab === 'geoclean' ? '🗺️ GeoClean Tasks' : '📋 All Assigned Tasks' }}</h1>
+        <span class="welcome-text">Welcome back, {{ driverName }} 👋</span>
+      </div>
+      <div style="display:flex; align-items:center; gap: 12px;">
+        <span *ngIf="lastUpdated" class="last-updated">Last updated: {{ lastUpdated }}</span>
+        <span *ngIf="refreshing" class="refreshing-text">⟳ Refreshing...</span>
+        <button (click)="refreshNow()" class="refresh-btn">🔄 Refresh</button>
+      </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div *ngIf="successMsg" class="alert-box alert-success">✅ {{ successMsg }}</div>
+    <div *ngIf="errorMsg" class="alert-box alert-danger">⚠️ {{ errorMsg }}</div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-icon">📌</div>
+        <h2>{{ stats.assigned }}</h2>
+        <p>Active Jobs</p>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <h2>{{ stats.completed }}</h2>
+        <p>Completed</p>
+      </div>
+
+      <div class="stat-card geo-stat">
+        <div class="stat-icon">🗺️</div>
+        <h2>{{ stats.geoclean }}</h2>
+        <p>GeoClean Tasks</p>
+      </div>
+
+    </div>
+
+    <!-- ====================== TAB: ALL TASKS ====================== -->
+    <div *ngIf="activeTab === 'all'" class="task-card">
+
+      <h2>Your Assigned Tasks</h2>
+
+      <div *ngIf="assignedPickups.length === 0" class="no-data">
+        <div class="no-data-icon">📭</div>
+        <p><strong>No tasks assigned yet.</strong></p>
+        <small>Tasks will appear here once the admin assigns you a pickup. Auto-refreshes every 10s.</small>
+        <button (click)="refreshNow()" class="check-btn">Check Now</button>
+      </div>
+
+      <table *ngIf="assignedPickups.length > 0">
+        <thead>
+          <tr>
+            <th>Citizen</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Geotag</th>
+            <th>Waste Details</th>
+            <th>Schedule</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let task of assignedPickups" [class.geoclean-row]="task.type === 'geoclean'">
+            <td>
+              <strong>{{ task.user_name || 'Guest' }}</strong><br>
+              <span class="sub-text">{{ task.user_email }}</span>
+            </td>
+            <td>
+              <span class="type-badge" [class.geo-badge]="task.type === 'geoclean'">
+                {{ task.type === 'geoclean' ? '🗺️ GeoClean' : task.type === 'plastic' ? '🗑️ Plastic' : '💻 E-Waste' }}
+              </span>
+            </td>
+            <td>{{ task.address }}</td>
+            <td>
+              <a *ngIf="task.geotag && task.geotag !== 'No geotag'" [href]="getMapsLink(task.geotag)" target="_blank" class="map-link">
+                📍 Open Map
+              </a>
+              <code *ngIf="task.geotag" class="geotag-code">{{ task.geotag }}</code>
+              <span *ngIf="!task.geotag">-</span>
+            </td>
+            <td>{{ task.waste_type }}</td>
+            <td>
+              {{ task.date || 'Instant' }}<br>
+              <span class="sub-text">{{ task.time_slot || 'ASAP' }}</span>
+            </td>
+            <td>
+              <span [class.pending]="task.status === 'Pending'"
+                    [class.assigned]="task.status === 'Assigned'"
+                    [class.completed]="task.status === 'Completed'">
+                {{ task.status }}
+              </span>
+            </td>
+            <td>
+              <button *ngIf="task.status === 'Assigned'" (click)="completeJob(task.id)" class="complete-btn">
+                ✓ Mark Complete
+              </button>
+              <span *ngIf="task.status === 'Completed'" class="done-label">✅ Finished</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <!-- ====================== TAB: GEOCLEAN TASKS ====================== -->
+    <div *ngIf="activeTab === 'geoclean'">
+
+      <div *ngIf="geocleanTasks.length === 0" class="no-data">
+        <div class="no-data-icon">🗺️</div>
+        <p><strong>No GeoClean tasks assigned.</strong></p>
+        <small>GeoClean cleanup requests will appear here once the admin assigns them to you.</small>
+        <button (click)="refreshNow()" class="check-btn">Check Now</button>
+      </div>
+
+      <div class="geoclean-grid" *ngIf="geocleanTasks.length > 0">
+
+        <div *ngFor="let task of geocleanTasks" class="geoclean-card" [class.gc-completed]="task.status === 'Completed'">
+
+          <!-- Card Header -->
+          <div class="gc-card-header">
+            <div class="gc-icon">🗺️</div>
+            <div class="gc-header-info">
+              <h3>GeoClean Cleanup</h3>
+              <span class="gc-id">#{{ task.id }}</span>
+            </div>
+            <span [class.pending]="task.status === 'Pending'"
+                  [class.assigned]="task.status === 'Assigned'"
+                  [class.completed]="task.status === 'Completed'"
+                  class="gc-status-badge">
+              {{ task.status }}
+            </span>
+          </div>
+
+          <!-- Urgency Banner -->
+          <div *ngIf="getUrgency(task.waste_type)" class="urgency-banner"
+               [class.urgency-low]="getUrgency(task.waste_type) === 'Low'"
+               [class.urgency-medium]="getUrgency(task.waste_type) === 'Medium'"
+               [class.urgency-high]="getUrgency(task.waste_type) === 'High'"
+               [class.urgency-critical]="getUrgency(task.waste_type) === 'Critical'">
+            {{ getUrgencyIcon(task.waste_type) }} {{ getUrgency(task.waste_type) }} Priority
+          </div>
+
+          <!-- Details -->
+          <div class="gc-details">
+
+            <div class="gc-detail-row">
+              <span class="gc-label">👤 Reporter</span>
+              <span>{{ task.user_name || 'Guest' }}<br><small class="sub-text">{{ task.user_email }}</small></span>
+            </div>
+
+            <div class="gc-detail-row">
+              <span class="gc-label">📍 Location</span>
+              <span>{{ task.address }}</span>
+            </div>
+
+            <div class="gc-detail-row" *ngIf="task.geotag">
+              <span class="gc-label">🛰️ GPS Tag</span>
+              <div>
+                <code class="geotag-code">{{ task.geotag }}</code>
+                <br>
+                <a [href]="getMapsLink(task.geotag)" target="_blank" class="map-link-full">
+                  📍 Open in Google Maps →
+                </a>
+              </div>
+            </div>
+
+            <div class="gc-detail-row">
+              <span class="gc-label">🗑️ Waste Type</span>
+              <span>{{ getWasteCategory(task.waste_type) }}</span>
+            </div>
+
+            <div class="gc-detail-row">
+              <span class="gc-label">🕐 Reported</span>
+              <span>{{ task.created_at || task.date || 'Just now' }}</span>
+            </div>
+
+          </div>
+
+          <!-- Action -->
+          <div class="gc-action">
+            <button
+              *ngIf="task.status === 'Assigned'"
+              (click)="completeJob(task.id)"
+              class="gc-complete-btn">
+              ✅ Mark Area Cleaned
+            </button>
+            <div *ngIf="task.status === 'Completed'" class="gc-done">
+              🏆 Area Successfully Cleaned!
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>

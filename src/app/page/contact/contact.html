@@ -1,0 +1,188 @@
+
+
+  <!-- PAGE HEADER -->
+  <section class="page-header">
+    <div class="page-header__blob page-header__blob--1"></div>
+    <div class="page-header__blob page-header__blob--2"></div>
+    <div class="page-header__content reveal">
+      <span class="eyebrow"><span class="eyebrow__dot"></span>We'd Love to Hear From You</span>
+      <h1 class="page-header__title">Get in <em>Touch</em></h1>
+      <p class="page-header__desc">Have a question about pickups, reporting, or partnerships? Reach out — our team responds within 24 hours.</p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <section class="contact-main">
+
+    <!-- LEFT: INFO CARDS -->
+    <div class="contact-info reveal">
+
+      <div class="info-card info-card--green">
+        <div class="info-card__icon">📍</div>
+        <div>
+          <p class="info-card__title">Our Office</p>
+          <p class="info-card__text">EcoTrack HQ<br />Green Tech Park, Kochi<br />Kerala, India — 682 024</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__icon">📧</div>
+        <div>
+          <p class="info-card__title">Email Us</p>
+          <p class="info-card__text">support@ecotrack.in</p>
+          <p class="info-card__note">For general queries &amp; support</p>
+          <p class="info-card__text" style="margin-top:6px;">admin@ecotrack.in</p>
+          <p class="info-card__note">For partnerships &amp; e-waste recyclers</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__icon">📞</div>
+        <div>
+          <p class="info-card__title">Call Us</p>
+          <p class="info-card__text">+91 98470 00000</p>
+          <p class="info-card__note">Mon – Sat, 8 AM – 7 PM IST</p>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card__icon">🕐</div>
+        <div>
+          <p class="info-card__title">Pickup Time Slots</p>
+          <div class="slots">
+            <span class="slot slot--morning">🌅 Morning &nbsp; 8 AM – 12 PM</span>
+            <span class="slot slot--afternoon">☀️ Afternoon &nbsp; 12 PM – 4 PM</span>
+            <span class="slot slot--evening">🌇 Evening &nbsp; 4 PM – 7 PM</span>
+          </div>
+        </div>
+      </div>
+
+    
+    </div>
+
+    <!-- RIGHT: CONTACT FORM -->
+    <div class="contact-form-wrap reveal">
+      <div class="form-card">
+        <h2 class="form-card__title">Send a Message</h2>
+        <p class="form-card__sub">Fill in the details below and we'll get back to you shortly.</p>
+
+        <form class="cform" id="contactForm" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-input" type="text" id="fname" placeholder="Firstname" required />
+              <span class="form-error" id="fname-err">Please enter your first name.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-input" type="text" id="lname" placeholder="Lastname" required />
+              <span class="form-error" id="lname-err">Please enter your last name.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input class="form-input" type="email" id="email" placeholder="name@example.com" required />
+            <span class="form-error" id="email-err">Please enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone Number <span class="form-label__opt">(optional)</span></label>
+            <input class="form-input" type="tel" id="phone" placeholder="+91 98400 00000" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="role">I am a</label>
+            <div class="select-wrap">
+              <select class="form-input form-select" id="role" required>
+                <option value="" disabled selected>Select your role</option>
+                <option value="citizen">Citizen</option>
+                <option value="driver">Driver / Field Executive</option>
+                <option value="admin">Administrator</option>
+                <option value="partner">Recycling Partner</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="select-arrow">&#8964;</span>
+            </div>
+            <span class="form-error" id="role-err">Please select your role.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="subject">Subject</label>
+            <div class="subject-chips" id="subjectChips">
+              <button type="button" class="schip" data-val="Waste Pickup">Waste Pickup</button>
+              <button type="button" class="schip" data-val="Dump Report">Dump Report</button>
+              <button type="button" class="schip" data-val="E-waste Credit">E-waste Credit</button>
+              <button type="button" class="schip" data-val="Partnership">Partnership</button>
+              <button type="button" class="schip" data-val="Other">Other</button>
+            </div>
+            <input class="form-input" type="text" id="subject" placeholder="e.g. Waste Pickup Query" required style="margin-top:8px;" />
+            <span class="form-error" id="subject-err">Please enter a subject.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-input form-textarea" id="message" rows="5" placeholder="Describe your query in detail..." required></textarea>
+            <div class="char-count"><span id="charCount">0</span> / 500</div>
+            <span class="form-error" id="message-err">Please enter your message (min 10 characters).</span>
+          </div>
+
+          <button class="btn-submit" type="submit" id="submitBtn">
+            <span class="btn-submit__text">Send Message</span>
+            <span class="btn-submit__icon">→</span>
+          </button>
+
+        </form>
+
+        <!-- SUCCESS STATE -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✓</div>
+          <h3 class="success-title">Message Sent!</h3>
+          <p class="success-desc">Thank you for reaching out. Our team will respond within 24 hours.</p>
+          <button class="btn-reset" id="resetBtn">Send Another Message</button>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- MAP STRIP -->
+  <div class="map-strip reveal">
+    <div class="map-strip__inner">
+      <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" class="map-svg">
+        <!-- stylised map illustration -->
+        <rect width="900" height="200" fill="#E1F5EE" rx="0"/>
+        <!-- grid lines -->
+        <line x1="0" y1="50"  x2="900" y2="50"  stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="0" y1="100" x2="900" y2="100" stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="0" y1="150" x2="900" y2="150" stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="150" y1="0" x2="150" y2="200" stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="300" y1="0" x2="300" y2="200" stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="450" y1="0" x2="450" y2="200" stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="600" y1="0" x2="600" y2="200" stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <line x1="750" y1="0" x2="750" y2="200" stroke="#9FE1CB" stroke-width="0.8" stroke-dasharray="6 4" opacity="0.6"/>
+        <!-- roads -->
+        <path d="M0,100 Q200,80 450,100 T900,95" fill="none" stroke="#5DCAA5" stroke-width="3" opacity="0.5"/>
+        <path d="M0,140 Q300,120 500,140 T900,130" fill="none" stroke="#5DCAA5" stroke-width="2" opacity="0.3"/>
+        <path d="M350,0 Q370,100 350,200" fill="none" stroke="#5DCAA5" stroke-width="2.5" opacity="0.4"/>
+        <path d="M520,0 Q540,100 520,200" fill="none" stroke="#5DCAA5" stroke-width="2" opacity="0.3"/>
+        <!-- pin -->
+        <circle cx="450" cy="100" r="18" fill="#1D9E75" opacity="0.15"/>
+        <circle cx="450" cy="100" r="10" fill="#1D9E75"/>
+        <circle cx="450" cy="100" r="4" fill="#fff"/>
+        <!-- pulse ring animation -->
+        <circle cx="450" cy="100" r="18" fill="none" stroke="#1D9E75" stroke-width="2" opacity="0.6">
+          <animate attributeName="r" values="18;32;18" dur="2.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <!-- label -->
+        <rect x="462" y="86" width="110" height="28" rx="6" fill="#085041"/>
+        <text x="517" y="104" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#fff" font-weight="500">EcoTrack HQ · Kochi</text>
+      </svg>
+    </div>
+  </div>
+
+ 
+

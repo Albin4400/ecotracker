@@ -1,0 +1,151 @@
+<section class="report-page">
+
+  <div class="report-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="report-left">
+
+      <span class="report-badge">
+        📍 GeoClean Reporting
+      </span>
+
+      <h1>
+        Report Illegal
+        <span>Waste Dumping</span>
+      </h1>
+
+      <p class="report-desc">
+        Help keep your city clean by reporting waste dumped
+        on roads, public places or empty areas.
+        Upload an image with location details for faster action.
+      </p>
+
+      <!-- FEATURES -->
+
+      <div class="report-features">
+
+        <div class="feature-card">
+
+          <div class="feature-icon">📸</div>
+
+          <div>
+            <h3>Upload Evidence</h3>
+            <p>
+              Upload images of dumped waste.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="feature-card">
+
+          <div class="feature-icon">📍</div>
+
+          <div>
+            <h3>GeoTag Location</h3>
+            <p>
+              Capture exact dumping location.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="feature-card">
+
+          <div class="feature-icon">🚛</div>
+
+          <div>
+            <h3>Quick Cleanup</h3>
+            <p>
+              Authorities receive instant alerts.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="report-card">
+
+      <h2>Submit Report</h2>
+
+      <!-- Alert messages -->
+      <div *ngIf="successMsg" class="alert alert-success" style="margin-bottom: 15px; font-size: 0.9rem;">
+        {{ successMsg }}
+      </div>
+      <div *ngIf="errorMsg" class="alert alert-danger" style="margin-bottom: 15px; font-size: 0.9rem;">
+        {{ errorMsg }}
+      </div>
+
+      <form (submit)="submitReport($event)">
+
+        <!-- NAME -->
+        <div class="input-group">
+          <label>Your Name</label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="name"
+            placeholder="Enter your name">
+        </div>
+
+        <!-- LOCATION -->
+        <div class="input-group">
+          <label>Location *</label>
+          <input
+            type="text"
+            name="location"
+            [(ngModel)]="location"
+            required
+            placeholder="Enter dumping location">
+        </div>
+
+        <!-- GEOTAG COORDINATES -->
+        <div class="input-group" *ngIf="geotag">
+          <label>Captured Coordinates</label>
+          <input
+            type="text"
+            name="geotag"
+            [(ngModel)]="geotag"
+            readonly
+            style="background: rgba(0,0,0,0.05); cursor: not-allowed;">
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="input-group">
+          <label>Description *</label>
+          <textarea
+            name="description"
+            [(ngModel)]="description"
+            required
+            placeholder="Describe the issue (e.g. plastic heaps, broken electronics, etc.)"></textarea>
+        </div>
+
+        <!-- GEOTAG BUTTON -->
+        <button
+          type="button"
+          class="geo-btn"
+          (click)="captureGeoTag()">
+          📍 Capture GeoTag
+        </button>
+
+        <!-- SUBMIT -->
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="loading">
+          {{ loading ? 'Reporting...' : 'Report Waste' }}
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>

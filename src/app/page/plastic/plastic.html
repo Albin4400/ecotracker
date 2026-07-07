@@ -1,0 +1,173 @@
+<section class="pickup-page">
+
+  <div class="pickup-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="pickup-left">
+
+      <span class="pickup-badge">
+        ♻ EcoTrack Plastic Collection
+      </span>
+
+      <h1>
+        Book Your
+        <span>Plastic Waste Pickup</span>
+      </h1>
+
+      <p class="pickup-desc">
+        Schedule doorstep pickup for plastic waste.
+        Choose your preferred date and time slot and
+        complete payment to confirm collection.
+      </p>
+
+      <!-- FEATURES -->
+
+      <div class="feature-list">
+
+        <div class="feature-item">
+          <div class="feature-icon">🚛</div>
+
+          <div>
+            <h3>Doorstep Collection</h3>
+            <p>Pickup available morning, afternoon and evening.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">♻</div>
+
+          <div>
+            <h3>Eco Recycling</h3>
+            <p>Collected waste is safely recycled.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon">⚡</div>
+
+          <div>
+            <h3>Fast Scheduling</h3>
+            <p>Book your pickup in less than 1 minute.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="booking-card">
+
+      <h2>Book Pickup</h2>
+
+      <!-- Alerts -->
+      <div *ngIf="successMsg" class="alert alert-success" style="background: #dcfce7; color: #15803d; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9rem;">
+        {{ successMsg }}
+      </div>
+      <div *ngIf="errorMsg" class="alert alert-danger" style="background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.9rem;">
+        {{ errorMsg }}
+      </div>
+
+      <form (submit)="bookPickup($event)">
+
+        <!-- DATE -->
+
+        <div class="input-group">
+          <label>Pickup Date</label>
+          <input type="date" name="pickupDate" [(ngModel)]="pickupDate" required>
+        </div>
+
+        <!-- SLOT -->
+
+        <div class="input-group">
+          <label>Time Slot</label>
+
+          <select name="timeSlot" [(ngModel)]="timeSlot">
+            <option value="Morning (8 AM - 12 PM)">Morning (8 AM - 12 PM)</option>
+            <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+            <option value="Evening (4 PM - 7 PM)">Evening (4 PM - 7 PM)</option>
+          </select>
+        </div>
+
+        <!-- ADDRESS -->
+
+        <div class="input-group">
+          <label>Pickup Address</label>
+
+          <textarea
+            name="address"
+            [(ngModel)]="address"
+            required
+            placeholder="Enter your address"></textarea>
+        </div>
+
+        <!-- PAYMENT -->
+
+        <div class="payment-section">
+
+          <div class="payment-top">
+            <span>Service Fee</span>
+            <strong>₹49</strong>
+          </div>
+
+          <label class="payment-option" [class.active]="paymentMethod === 'Google Pay'">
+
+            <input
+              type="radio"
+              name="payment"
+              value="Google Pay"
+              [(ngModel)]="paymentMethod">
+
+            <img
+              src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/202206/gpay_1200x768.jpeg?VersionId=6CKJE5JkttRHIed4nOPNM4MJDqS004Dc">
+
+            <span>Google Pay</span>
+
+          </label>
+
+          <label class="payment-option" [class.active]="paymentMethod === 'PhonePe'">
+
+            <input
+              type="radio"
+              name="payment"
+              value="PhonePe"
+              [(ngModel)]="paymentMethod">
+
+            <img
+              src="https://download.logo.wine/logo/PhonePe/PhonePe-Logo.wine.png">
+
+            <span>PhonePe</span>
+
+          </label>
+
+          <label class="payment-option" [class.active]="paymentMethod === 'Cash on Pickup'">
+
+            <input
+              type="radio"
+              name="payment"
+              value="Cash on Pickup"
+              [(ngModel)]="paymentMethod">
+
+            <div class="cash-icon">💵</div>
+
+            <span>Cash on Pickup</span>
+
+          </label>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button type="submit" class="book-btn" [disabled]="loading">
+          {{ loading ? 'Processing...' : 'Confirm Pickup • ₹49' }}
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>

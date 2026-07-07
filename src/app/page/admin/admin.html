@@ -1,0 +1,309 @@
+<div class="admin-dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🌿 EcoTrack</h2>
+
+    <ul>
+      <li [class.active]="activeTab === 'dashboard'" (click)="switchTab('dashboard')">🏠 Dashboard</li>
+      <li [class.active]="activeTab === 'pickups'" (click)="switchTab('pickups')">📦 Pickups</li>
+      <li [class.active]="activeTab === 'drivers'" (click)="switchTab('drivers')">🚛 Drivers</li>
+      <li [class.active]="activeTab === 'geoclean'" (click)="switchTab('geoclean')">📍 GeoClean</li>
+      <li [class.active]="activeTab === 'users'" (click)="switchTab('users')">👥 Users</li>
+      <li [class.active]="activeTab === 'reports'" (click)="switchTab('reports')">📊 Reports</li>
+      <li (click)="switchTab('logout')">🚪 Logout</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <div class="header">
+      <h1>Admin Control Panel</h1>
+      <span>Welcome Admin 👋</span>
+    </div>
+
+    <!-- Alert Messages -->
+    <div *ngIf="successMsg" class="alert alert-success" style="background: #dcfce7; color: #15803d; padding: 12px 20px; border-radius: 12px; margin-bottom: 20px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      {{ successMsg }}
+    </div>
+    <div *ngIf="errorMsg" class="alert alert-danger" style="background: #fee2e2; color: #b91c1c; padding: 12px 20px; border-radius: 12px; margin-bottom: 20px; font-weight: 500; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      {{ errorMsg }}
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <div *ngIf="activeTab === 'dashboard'">
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h2>{{ stats.total_users }}</h2>
+          <p>Total Users</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ stats.total_drivers }}</h2>
+          <p>Drivers</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ stats.plastic_pickups }}</h2>
+          <p>Plastic Pickups</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ stats.ewaste_pickups }}</h2>
+          <p>E-Waste Pickups</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ stats.geoclean_requests }}</h2>
+          <p>GeoClean Requests</p>
+        </div>
+      </div>
+
+      <!-- Recent Requests -->
+      <div class="table-card">
+        <h2>Recent Requests Log</h2>
+        <div *ngIf="stats.recent_pickups.length === 0" class="no-data" style="text-align: center; padding: 40px; color: #64748b;">
+          No requests registered yet.
+        </div>
+        <table *ngIf="stats.recent_pickups.length > 0">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Waste Type / Category</th>
+              <th>Request Type</th>
+              <th>Date / Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let request of stats.recent_pickups">
+              <td>{{ request.user_name || 'Guest User' }}</td>
+              <td>{{ request.waste_type || 'General' }}</td>
+              <td style="text-transform: capitalize; font-weight: 600;">{{ request.type }}</td>
+              <td>{{ request.date || request.created_at }}</td>
+              <td>
+                <span [class.pending]="request.status === 'Pending'"
+                      [class.assigned]="request.status === 'Assigned'"
+                      [class.completed]="request.status === 'Completed'">
+                  {{ request.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: PICKUPS -->
+    <div *ngIf="activeTab === 'pickups'" class="table-card">
+      <h2>Scheduled Pickups (Plastic & E-Waste)</h2>
+      <div *ngIf="scheduledPickups.length === 0" class="no-data" style="text-align: center; padding: 40px; color: #64748b;">
+        No scheduled pickups found.
+      </div>
+      <table *ngIf="scheduledPickups.length > 0">
+        <thead>
+          <tr>
+            <th>Citizen</th>
+            <th>Type</th>
+            <th>Waste Details</th>
+            <th>Schedule</th>
+            <th>Address</th>
+            <th>Status</th>
+            <th>Assigned Driver</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of scheduledPickups">
+            <td>
+              <strong>{{ item.user_name || 'Guest' }}</strong><br>
+              <span style="font-size: 0.8rem; color: #64748b;">{{ item.user_email }}</span>
+            </td>
+            <td style="text-transform: capitalize; font-weight: 600; color: #10b981;">{{ item.type }}</td>
+            <td>{{ item.waste_type }}</td>
+            <td>
+              {{ item.date }}<br>
+              <span style="font-size: 0.85rem; color: #475569;">{{ item.time_slot }}</span>
+            </td>
+            <td>{{ item.address }}</td>
+            <td>
+              <span [class.pending]="item.status === 'Pending'"
+                    [class.assigned]="item.status === 'Assigned'"
+                    [class.completed]="item.status === 'Completed'">
+                {{ item.status }}
+              </span>
+            </td>
+            <td>
+              <div *ngIf="item.status === 'Completed'">
+                ✅ Done by {{ item.driver_name }}
+              </div>
+              <div *ngIf="item.status === 'Assigned'">
+                🚛 {{ item.driver_name }}
+              </div>
+              <div *ngIf="item.status === 'Pending'" style="display: flex; gap: 8px; align-items: center;">
+                <select [(ngModel)]="selectedDrivers[item.id]" style="padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-size: 0.85rem;">
+                  <option [ngValue]="undefined" disabled selected>Select Driver</option>
+                  <option *ngFor="let driver of drivers" [value]="driver.id">{{ driver.username }}</option>
+                </select>
+                <button (click)="assignDriver(item.id)" style="background: #10b981; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: bold; transition: 0.2s;">
+                  Assign
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 3: DRIVERS -->
+    <div *ngIf="activeTab === 'drivers'" class="table-card">
+      <h2>Registered Drivers</h2>
+      <div *ngIf="drivers.length === 0" class="no-data" style="text-align: center; padding: 40px; color: #64748b;">
+        No drivers registered.
+      </div>
+      <table *ngIf="drivers.length > 0">
+        <thead>
+          <tr>
+            <th>Driver ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>License Number</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let driver of drivers">
+            <td>#{{ driver.id }}</td>
+            <td><strong>{{ driver.username }}</strong></td>
+            <td>{{ driver.email }}</td>
+            <td><code>{{ driver.driver_license || 'N/A' }}</code></td>
+            <td>
+              <button (click)="deleteUser(driver.id)" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: 0.2s;">
+                Remove
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 4: GEOCLEAN -->
+    <div *ngIf="activeTab === 'geoclean'" class="table-card">
+      <h2>GeoClean Cleanup Requests</h2>
+      <div *ngIf="geocleanRequests.length === 0" class="no-data" style="text-align: center; padding: 40px; color: #64748b;">
+        No GeoClean requests found.
+      </div>
+      <table *ngIf="geocleanRequests.length > 0">
+        <thead>
+          <tr>
+            <th>Reporter</th>
+            <th>Category / Notes</th>
+            <th>Location</th>
+            <th>Coordinates</th>
+            <th>Status</th>
+            <th>Assign Driver</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of geocleanRequests">
+            <td>
+              <strong>{{ item.user_name || 'Guest' }}</strong><br>
+              <span style="font-size: 0.8rem; color: #64748b;">{{ item.user_email }}</span>
+            </td>
+            <td>{{ item.waste_type }}</td>
+            <td>{{ item.address }}</td>
+            <td><code style="background: #f1f5f9; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem;">{{ item.geotag || 'No geotag' }}</code></td>
+            <td>
+              <span [class.pending]="item.status === 'Pending'"
+                    [class.assigned]="item.status === 'Assigned'"
+                    [class.completed]="item.status === 'Completed'">
+                {{ item.status }}
+              </span>
+            </td>
+            <td>
+              <div *ngIf="item.status === 'Completed'">
+                ✅ Cleaned by {{ item.driver_name }}
+              </div>
+              <div *ngIf="item.status === 'Assigned'">
+                🚛 Assigned to {{ item.driver_name }}
+              </div>
+              <div *ngIf="item.status === 'Pending'" style="display: flex; gap: 8px; align-items: center;">
+                <select [(ngModel)]="selectedDrivers[item.id]" style="padding: 8px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-size: 0.85rem;">
+                  <option [ngValue]="undefined" disabled selected>Select Driver</option>
+                  <option *ngFor="let driver of drivers" [value]="driver.id">{{ driver.username }}</option>
+                </select>
+                <button (click)="assignDriver(item.id)" style="background: #10b981; color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: bold; transition: 0.2s;">
+                  Assign
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 5: USERS -->
+    <div *ngIf="activeTab === 'users'" class="table-card">
+      <h2>Registered Citizens</h2>
+      <div *ngIf="users.length === 0" class="no-data" style="text-align: center; padding: 40px; color: #64748b;">
+        No registered users found.
+      </div>
+      <table *ngIf="users.length > 0">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>#{{ user.id }}</td>
+            <td><strong>{{ user.username }}</strong></td>
+            <td>{{ user.email }}</td>
+            <td style="text-transform: uppercase; font-size: 0.8rem; font-weight: bold;">
+              <span style="background: #e2e8f0; padding: 4px 8px; border-radius: 4px;">{{ user.role }}</span>
+            </td>
+            <td>
+              <button *ngIf="user.role !== 'admin'" (click)="deleteUser(user.id)" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: 0.2s;">
+                Delete Account
+              </button>
+              <span *ngIf="user.role === 'admin'" style="color: #64748b; font-style: italic;">Protected</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TAB 6: REPORTS -->
+    <div *ngIf="activeTab === 'reports'" class="table-card">
+      <h2>Illegal Dumping Reports</h2>
+      <div *ngIf="reports.length === 0" class="no-data" style="text-align: center; padding: 40px; color: #64748b;">
+        No illegal dumping reports found.
+      </div>
+      <table *ngIf="reports.length > 0">
+        <thead>
+          <tr>
+            <th>Report ID</th>
+            <th>Reporter ID</th>
+            <th>Report Type</th>
+            <th>Description & Coordinates Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of reports">
+            <td>#{{ r.id }}</td>
+            <td>User #{{ r.user_id || 'Anonymous' }}</td>
+            <td><strong style="color: #ef4444;">{{ r.report_type }}</strong></td>
+            <td style="white-space: pre-line; background: #fafafa; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.85rem;">{{ r.content }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+</div>

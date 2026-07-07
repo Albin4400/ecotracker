@@ -1,0 +1,205 @@
+<!-- EcoTrack: Smart Waste Management System - Homepage -->
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+
+<div class="eco-page">
+
+ 
+
+  <!-- HERO -->
+  <section class="eco-hero">
+    <div class="eco-hero-bg"></div>
+    <div class="eco-hero-content">
+      
+      <h1 class="fade-up delay-1">Smart Waste.<br><em>Smarter Cities.</em></h1>
+      <p class="fade-up delay-2">EcoTrack transforms communities through location-based waste collection, e-waste compensation, and civic reporting — driving responsible urban environments.</p>
+      <div class="eco-hero-cta fade-up delay-3">
+        <a [routerLink]="['/product']" class="btn-hero btn-hero-primary">Schedule a Pickup</a>
+        <a [routerLink]="['/about']" class="btn-hero btn-hero-secondary">How It Works</a>
+      </div>
+    </div>
+    <div class="eco-hero-visual fade-up delay-2">
+      <div style="position: relative;">
+        <div class="eco-float-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5 9-9"/></svg>
+          4 Pickups Completed Today
+        </div>
+        <div class="eco-hero-card-main" style="margin-top: 20px;">
+          <h3>🗺 Live Dashboard</h3>
+          <div class="eco-stat-row">
+            <div class="eco-stat">
+              <div class="eco-stat-num">1.2K</div>
+              <div class="eco-stat-label">Pickups</div>
+            </div>
+            <div class="eco-stat">
+              <div class="eco-stat-num">₹48K</div>
+              <div class="eco-stat-label">Rewarded</div>
+            </div>
+            <div class="eco-stat">
+              <div class="eco-stat-num">94%</div>
+              <div class="eco-stat-label">Resolved</div>
+            </div>
+          </div>
+          <div class="eco-pickup-list">
+            <div class="eco-pickup-item">
+              <span class="eco-pickup-dot dot-green"></span>
+              <div class="eco-pickup-info">
+                <div class="eco-pickup-name">Rajesh Kumar – E-waste</div>
+                <div class="eco-pickup-time">Morning slot · 8–12 AM</div>
+              </div>
+              <span class="eco-pickup-badge badge-green">Completed</span>
+            </div>
+            <div class="eco-pickup-item">
+              <span class="eco-pickup-dot dot-amber"></span>
+              <div class="eco-pickup-info">
+                <div class="eco-pickup-name">Priya Nair – Plastic</div>
+                <div class="eco-pickup-time">Afternoon slot · 12–4 PM</div>
+              </div>
+              <span class="eco-pickup-badge badge-amber">In Progress</span>
+            </div>
+            <div class="eco-pickup-item">
+              <span class="eco-pickup-dot dot-blue"></span>
+              <div class="eco-pickup-info">
+                <div class="eco-pickup-name">Ananya Ravi – Dump Report</div>
+                <div class="eco-pickup-time">Reported · GPS tagged</div>
+              </div>
+              <span class="eco-pickup-badge badge-blue">Assigned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- CAROUSEL -->
+ 
+<app-carousel></app-carousel>
+
+  <!-- FEATURES -->
+  <section class="eco-section" id="features">
+    <div class="eco-section-tag">Platform Features</div>
+    <h2 class="eco-section-title">Everything your city needs<br>to go green</h2>
+    <p class="eco-section-sub">From scheduling pickups to penalizing illegal dumpers, EcoTrack covers every step of urban waste management.</p>
+    <div class="eco-features-grid">
+      <div class="eco-feature-card">
+        <div class="eco-feature-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a6b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h4>Pickup Scheduling</h4>
+        <p>Citizens book home pickups for plastic and e-waste across morning, afternoon, or evening slots — instantly confirmed and driver-assigned.</p>
+      </div>
+      <div class="eco-feature-card">
+        <div class="eco-feature-icon icon-amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a36a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h4>Time Slot Windows</h4>
+        <p>Three daily windows — 8–12 AM, 12–4 PM, and 4–7 PM — give citizens full flexibility while enabling efficient driver routing.</p>
+      </div>
+      <div class="eco-feature-card">
+        <div class="eco-feature-icon icon-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a5a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        </div>
+        <h4>GPS-Tagged Reports</h4>
+        <p>Submit geotagged photos of roadside waste or illegal dumps directly from the app. Location pins to admin dashboards in real time.</p>
+      </div>
+      <div class="eco-feature-card">
+        <div class="eco-feature-icon icon-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1a6b3a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10l4 4"/><path d="M12 22C6.48 22 2 17.52 2 12S6.48 2 12 2"/></svg>
+        </div>
+        <h4>E-Waste Compensation</h4>
+        <p>Citizens earn wallet credits when e-waste is collected — financially rewarding responsible disposal over illegal dumping.</p>
+      </div>
+      <div class="eco-feature-card">
+        <div class="eco-feature-icon icon-red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8a2a1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h4>Dump Fine System</h4>
+        <p>Report illegal dumpers with photographic evidence. After admin verification, offenders are fined and drivers dispatched for cleanup.</p>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="eco-how" id="how">
+    <div class="eco-section-tag">The Process</div>
+    <h2 class="eco-section-title">Four steps from request<br>to resolution</h2>
+    <p class="eco-section-sub">A clear, transparent workflow that keeps citizens, drivers, and admins in sync at every stage.</p>
+    <div class="eco-how-grid">
+      <div class="eco-step">
+        <div class="eco-step-num">01</div>
+        <h4>Citizen Requests</h4>
+        <p>Submit a pickup request selecting waste category, date, and preferred time slot. Plastic waste incurs a minimal service charge; e-waste earns compensation.</p>
+      </div>
+      <div class="eco-step">
+        <div class="eco-step-num">02</div>
+        <h4>Admin Assigns Driver</h4>
+        <p>Administrator reviews incoming requests on the dashboard, then assigns the nearest available driver based on location and availability.</p>
+      </div>
+      <div class="eco-step">
+        <div class="eco-step-num">03</div>
+        <h4>Driver Collects</h4>
+        <p>The assigned driver navigates to the address, performs the collection, and confirms completion with proof of service uploaded to the platform.</p>
+      </div>
+      <div class="eco-step">
+        <div class="eco-step-num">04</div>
+        <h4>Payment Processed</h4>
+        <p>Automated payment triggers on task completion. Charges deducted or credits applied transparently, with full records accessible to all parties.</p>
+      </div>
+    </div>
+  </section>
+
+ 
+
+  
+
+  
+
+  <!-- FOOTER -->
+  <footer class="eco-footer">
+    <div class="eco-footer-top">
+      <div class="eco-footer-brand">
+        <a href="#" class="eco-logo">
+          <div class="eco-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><path d="M20 2v4h-4"/></svg>
+          </div>
+          <span class="eco-logo-text">Eco<span>Track</span></span>
+        </a>
+        <p>Smart Waste Management System aligned with the UN Sustainable Development Goals — empowering citizens to build cleaner, greener cities.</p>
+      </div>
+      <div class="eco-footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#">Schedule Pickup</a></li>
+          <li><a href="#">Report Waste</a></li>
+          <li><a href="#">Report Dumping</a></li>
+          <li><a href="#">My Wallet</a></li>
+        </ul>
+      </div>
+      <div class="eco-footer-col">
+        <h5>Roles</h5>
+        <ul>
+          <li><a href="#">Citizen Portal</a></li>
+          <li><a href="#">Driver App</a></li>
+          <li><a href="#">Admin Dashboard</a></li>
+          <li><a href="#">Register</a></li>
+        </ul>
+      </div>
+      <div class="eco-footer-col">
+        <h5>About</h5>
+        <ul>
+          <li><a href="#">Our Mission</a></li>
+          <li><a href="#">SDG Alignment</a></li>
+          <li><a href="#">Recycling Partners</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="eco-footer-bottom">
+      <p>© 2025 EcoTrack. Smart Waste Management System. All rights reserved.</p>
+      <div class="eco-footer-sdg-badges">
+        
+      </div>
+    </div>
+  </footer>
+

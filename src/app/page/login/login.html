@@ -1,0 +1,48 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <div class="logo">🌿</div>
+
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Login to EcoTrack</p>
+
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+    <div *ngIf="success" class="success-message">{{ success }}</div>
+
+    <form (ngSubmit)="login()">
+
+      <div class="input-group">
+        <label>Email</label>
+        <input 
+          type="email" 
+          placeholder="Enter your email"
+          [(ngModel)]="email"
+          name="email"
+          required>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input 
+          type="password" 
+          placeholder="Enter your password"
+          [(ngModel)]="password"
+          name="password"
+          required>
+      </div>
+
+      <button type="submit" class="login-btn" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <p class="signup-text">
+      Don't have an account?
+      <a [routerLink]="['/signup']">Sign Up</a>
+    </p>
+
+  </div>
+
+</div>

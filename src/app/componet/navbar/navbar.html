@@ -1,0 +1,49 @@
+<nav class="nav">
+  <a class="nav-brand" routerLink="">
+    <div class="nav-logo">🌿</div>
+    <span class="nav-brand-text">EcoTrack</span>
+  </a>
+
+  <div class="nav-links">
+    <a class="nav-link" routerLink="home">Home</a>
+    <a class="nav-link" routerLink="product">Eco Pickup</a>
+    <a class="nav-link" routerLink="report">Report</a>
+    <a class="nav-link" routerLink="geotag">Geo Clean</a>
+    <a class="nav-link" routerLink="about">About</a>
+    <a class="nav-link" routerLink="contact">Contact Us</a>
+    
+  </div>
+
+  <div class="nav-auth-container">
+    <!-- Displayed when not logged in -->
+    <button *ngIf="!isLoggedIn" class="nav-cta" routerLink="/getstarted">
+      Get started
+    </button>
+
+    <!-- Displayed when logged in: Avatar + Dropdown -->
+    <div *ngIf="isLoggedIn" class="profile-menu-container">
+      <div class="profile-avatar" (click)="toggleDropdown($event)">
+        {{ avatarInitials }}
+      </div>
+      
+      <!-- Dropdown Card -->
+      <div class="profile-dropdown" *ngIf="showDropdown">
+        <div class="dropdown-header">
+          <div class="user-name">{{ username }}</div>
+          <div class="user-email">{{ email }}</div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <a class="dropdown-item" routerLink="/report">
+          <span>📋</span> My Reports
+        </a>
+        <a class="dropdown-item" routerLink="/product">
+          <span>🚛</span> Book Pickup
+        </a>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item logout-btn" (click)="logout()">
+          <span>🚪</span> Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>

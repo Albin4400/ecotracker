@@ -1,5 +1,50 @@
 # EcoTracker
 
+EcoTrack is a smart waste management app with an Angular frontend and Flask + MySQL backend.
+
+## Backend setup
+
+### Prerequisites
+
+- Python 3.10+
+- MySQL server running locally
+
+### Install and run
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate       # macOS/Linux
+pip install -r requirements.txt
+```
+
+Create `backend/.env` (see `backend/.env.example` if present) with:
+
+```
+MYSQL_HOST=localhost
+MYSQL_USER=root
+MYSQL_PASSWORD=your_password
+MYSQL_DB=ecotracker
+SECRET_KEY=your-secret-key
+```
+
+Initialize the database (creates tables and seeds admin + products):
+
+```bash
+python init_db.py
+```
+
+Start the API server (runs on `http://localhost:5000`):
+
+```bash
+python app.py
+```
+
+Default admin after init: `admin@ecotracker.com` / `admin123`
+
+## Frontend setup
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
 
 ## Development server
