@@ -279,29 +279,325 @@
     </div>
 
     <!-- TAB 6: REPORTS -->
-    <div *ngIf="activeTab === 'reports'" class="table-card">
-      <h2>Illegal Dumping Reports</h2>
-      <div *ngIf="reports.length === 0" class="no-data" style="text-align: center; padding: 40px; color: #64748b;">
-        No illegal dumping reports found.
+    <div *ngIf="activeTab === 'reports'" class="reports-section">
+      <div class="section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Illegal Dumping Reports & Law Enforcement</h2>
+        <span class="report-count-badge" style="background: #ef4444; color: white; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">
+          {{ reports.length }} Reports Logged
+        </span>
       </div>
-      <table *ngIf="reports.length > 0">
-        <thead>
-          <tr>
-            <th>Report ID</th>
-            <th>Reporter ID</th>
-            <th>Report Type</th>
-            <th>Description & Coordinates Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let r of reports">
-            <td>#{{ r.id }}</td>
-            <td>User #{{ r.user_id || 'Anonymous' }}</td>
-            <td><strong style="color: #ef4444;">{{ r.report_type }}</strong></td>
-            <td style="white-space: pre-line; background: #fafafa; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.85rem;">{{ r.content }}</td>
-          </tr>
-        </tbody>
-      </table>
+      
+      <div *ngIf="reports.length === 0" class="no-data" style="text-align: center; padding: 60px; color: #64748b; background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.02);">
+        <span style="font-size: 3rem; display: block; margin-bottom: 15px;">🔍</span>
+        <h3>No illegal dumping reports found.</h3>
+        <p style="color: #94a3b8; margin-top: 5px;">Your city is currently clean and monitored!</p>
+      </div>
+
+      <div class="reports-grid" style="display: grid; grid-template-columns: 1fr; gap: 24px;">
+        <div *ngFor="let r of reports" class="report-case-card" style="background: white; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; overflow: hidden; display: flex; flex-direction: column;">
+          
+          <!-- Card Header -->
+          <div class="card-top" style="padding: 20px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; background: #fafafa;">
+            <div>
+              <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: bold;">Report Reference</span>
+              <h3 style="margin: 0; color: #1e293b; font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+                #EC-REP-{{ r.id }} 
+                <span [class]="'badge badge-' + (r.status || 'Pending').toLowerCase().replace(' ', '-')">
+                  {{ r.status || 'Pending' }}
+                </span>
+              </h3>
+            </div>
+            <div style="text-align: right;">
+              <span style="font-size: 0.85rem; color: #64748b; display: block;">Reported by: <strong>{{ r.reporter_name || 'Anonymous Citizen' }}</strong></span>
+              <span style="font-size: 0.75rem; color: #94a3b8;">{{ r.created_at ? (r.created_at | date:'medium') : 'Date not recorded' }}</span>
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="card-mid" style="padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            
+            <!-- Left Panel: Content & Evidence -->
+            <div class="evidence-panel">
+              <h4 style="margin-top: 0; margin-bottom: 12px; color: #475569; border-left: 3px solid #ef4444; padding-left: 8px; font-size: 0.95rem;">Evidence & Location Log</h4>
+              <div class="evidence-details" style="background: #f8fafc; padding: 16px; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; border: 1px solid #f1f5f9;">
+                <div style="margin-bottom: 10px;">
+                  <strong style="color: #64748b; font-size: 0.8rem; text-transform: uppercase; display: block; margin-bottom: 2px;">Report Type</strong>
+                  <span style="color: #b91c1c; font-weight: 600;">{{ r.report_type }}</span>
+                </div>
+                <div style="margin-bottom: 10px;">
+                  <strong style="color: #64748b; font-size: 0.8rem; text-transform: uppercase; display: block; margin-bottom: 2px;">Location</strong>
+                  <span>{{ parseReportDetails(r.content).location }}</span>
+                </div>
+                <div style="margin-bottom: 10px;">
+                  <strong style="color: #64748b; font-size: 0.8rem; text-transform: uppercase; display: block; margin-bottom: 2px;">Satellite GPS Coordinates (Geotag)</strong>
+                  <code style="background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; display: inline-block; border: 1px solid #fca5a5;">
+                    📍 {{ parseReportDetails(r.content).geotag }}
+                  </code>
+                </div>
+                <div>
+                  <strong style="color: #64748b; font-size: 0.8rem; text-transform: uppercase; display: block; margin-bottom: 2px;">Incident Description</strong>
+                  <p style="margin: 0; color: #334155; font-style: italic; white-space: pre-line;">"{{ parseReportDetails(r.content).description }}"</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Management & Remediation -->
+            <div class="management-panel" style="display: flex; flex-direction: column; gap: 15px;">
+              <h4 style="margin-top: 0; margin-bottom: 0; color: #475569; border-left: 3px solid #10b981; padding-left: 8px; font-size: 0.95rem;">Remediation & Legal Action Center</h4>
+              
+              <!-- 1. Status Update and Driver Assign -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                  <label style="font-size: 0.75rem; font-weight: bold; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 4px;">Update Status</label>
+                  <select [ngModel]="r.status || 'Pending'" (change)="updateReportStatus(r.id, $any($event.target).value)" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-size: 0.85rem; background: white; font-weight: 600; cursor: pointer;">
+                    <option value="Pending">⚠️ Pending</option>
+                    <option value="Investigating">🔍 Investigating</option>
+                    <option value="Escalated to Municipality">🏛️ Escalated to Municipality</option>
+                    <option value="Fined">🔴 Fined Offender</option>
+                    <option value="Cleaned up">🧹 Cleaned Up</option>
+                    <option value="Resolved">✅ Resolved / Closed</option>
+                    <option value="Dismissed">❌ Dismissed / Invalid</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="font-size: 0.75rem; font-weight: bold; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 4px;">Dispatch Clean-up Driver</label>
+                  <div style="display: flex; gap: 4px;">
+                    <select [(ngModel)]="selectedDriversForReport[r.id]" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-size: 0.85rem; background: white;">
+                      <option [ngValue]="undefined" disabled selected>Select Driver</option>
+                      <option *ngFor="let d of drivers" [value]="d.id">{{ d.username }}</option>
+                    </select>
+                    <button (click)="assignDriverToReport(r.id)" style="background: #10b981; color: white; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: bold; transition: 0.2s;">
+                      Assign
+                    </button>
+                  </div>
+                  <span *ngIf="r.driver_name" style="font-size: 0.8rem; color: #059669; display: block; margin-top: 4px; font-weight: 500;">
+                    🚛 Assigned Driver: <strong>{{ r.driver_name }}</strong>
+                  </span>
+                </div>
+              </div>
+
+              <!-- 2. Forward to Municipality -->
+              <div class="forward-municipality-box" [class.forwarded]="r.forwarded_to_municipality">
+
+                <!-- Already forwarded state -->
+                <div *ngIf="r.forwarded_to_municipality" class="forwarded-banner">
+                  <div class="forwarded-icon">🏛️</div>
+                  <div>
+                    <strong>Forwarded to Municipality</strong>
+                    <p class="forwarded-ref">Ref: <code>{{ r.municipality_ref }}</code></p>
+                    <p class="forwarded-date">{{ r.forwarded_at ? (r.forwarded_at | date:'medium') : '' }}</p>
+                  </div>
+                  <button (click)="openLegalNotice(r, 'municipal_escalation')" class="btn-reprint">🖨️ Print Letter</button>
+                </div>
+
+                <!-- Not yet forwarded -->
+                <div *ngIf="!r.forwarded_to_municipality" class="forward-action-area">
+                  <div class="forward-info">
+                    <span class="forward-icon-large">📤</span>
+                    <div>
+                      <strong style="color: #1e293b; font-size: 0.9rem;">Forward Report to Municipality</strong>
+                      <p style="margin: 2px 0 0; font-size: 0.78rem; color: #64748b; line-height: 1.3;">
+                        Officially escalate this illegal dump to the local civic sanitation authority with a auto-generated reference number.
+                      </p>
+                    </div>
+                  </div>
+                  <button (click)="openForwardConfirm(r)" class="btn-forward" [disabled]="forwardingLoading">
+                    🏛️ Forward to Municipality
+                  </button>
+                </div>
+
+              </div>
+
+              <!-- Notice of Violation (kept separate) -->
+              <div style="display: flex; justify-content: flex-end;">
+                <button (click)="openLegalNotice(r, 'violation_notice')" style="background: transparent; color: #ef4444; border: 1.5px solid #ef4444; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: bold; transition: 0.2s; display: flex; align-items: center; gap: 5px;">
+                  📜 Issue Violation Notice
+                </button>
+              </div>
+
+              <!-- 3. Resolution Notes / Logs -->
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label style="font-size: 0.75rem; font-weight: bold; color: #64748b; text-transform: uppercase; display: flex; justify-content: space-between;">
+                  <span>Administrative Notes & Log</span>
+                  <span *ngIf="editingNotesReportId !== r.id" (click)="startEditingNotes(r)" style="color: #4f46e5; cursor: pointer; text-transform: capitalize; font-weight: 600;">✍️ Edit</span>
+                </label>
+                
+                <div *ngIf="editingNotesReportId !== r.id" class="notes-display" style="background: #fafafa; padding: 10px 12px; border-radius: 8px; min-height: 48px; border: 1px solid #e2e8f0; font-size: 0.85rem; color: #475569; line-height: 1.4;">
+                  {{ r.action_notes || 'No administrative action notes logged yet.' }}
+                </div>
+
+                <div *ngIf="editingNotesReportId === r.id" class="notes-editor" style="display: flex; flex-direction: column; gap: 8px;">
+                  <textarea [(ngModel)]="editingNotesValue" rows="2" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #4f46e5; outline: none; font-size: 0.85rem; resize: vertical; line-height: 1.4;" placeholder="Describe legal updates, fine tracking, municipal contacts..."></textarea>
+                  <div style="display: flex; gap: 6px; justify-content: flex-end;">
+                    <button (click)="cancelEditingNotes()" style="background: #e2e8f0; color: #475569; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600;">Cancel</button>
+                    <button (click)="saveReportNotes(r.id)" style="background: #4f46e5; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600;">Save Notes</button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- FORWARD TO MUNICIPALITY CONFIRMATION MODAL -->
+    <div *ngIf="forwardConfirmReport" class="legal-modal-overlay" style="z-index: 1100;">
+      <div class="confirm-modal">
+        <div class="confirm-modal-header">
+          <span class="confirm-icon">🏛️</span>
+          <h3>Forward Report to Municipality?</h3>
+        </div>
+        <div class="confirm-modal-body">
+          <div class="confirm-report-ref">Report #EC-REP-{{ forwardConfirmReport.id }}</div>
+          <p class="confirm-desc">You are about to officially forward this illegal dump report to the <strong>Local Municipal Sanitation Authority</strong>. A unique reference number will be auto-generated and the report status will be updated to <em>"Escalated to Municipality"</em>.</p>
+          <div class="confirm-evidence">
+            <div><span class="confirm-label">📍 Location</span><span>{{ parseReportDetails(forwardConfirmReport.content).location }}</span></div>
+            <div><span class="confirm-label">🛰️ GPS</span><span>{{ parseReportDetails(forwardConfirmReport.content).geotag }}</span></div>
+            <div><span class="confirm-label">📋 Type</span><span>{{ forwardConfirmReport.report_type }}</span></div>
+            <div><span class="confirm-label">👤 Reporter</span><span>{{ forwardConfirmReport.reporter_name || 'Anonymous Citizen' }}</span></div>
+          </div>
+          <p class="confirm-warning">⚠️ This action cannot be undone. The municipality will receive this report with full evidence logs.</p>
+        </div>
+        <div class="confirm-modal-footer">
+          <button (click)="closeForwardConfirm()" class="btn-close" style="padding: 10px 22px;">✖ Cancel</button>
+          <button (click)="confirmForwardToMunicipality()" class="btn-forward-confirm" [disabled]="forwardingLoading">
+            <span *ngIf="!forwardingLoading">🏛️ Confirm — Forward to Municipality</span>
+            <span *ngIf="forwardingLoading">⏳ Forwarding...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEGAL DOCUMENT GENERATOR OVERLAY (PRINTABLE) -->
+    <div *ngIf="selectedReportForLegal" class="legal-modal-overlay">
+      <div class="legal-modal-content">
+        
+        <!-- Modal Toolbar (Hidden in print) -->
+        <div class="modal-toolbar">
+          <button class="btn-close" (click)="closeLegalNotice()">❌ Close Preview</button>
+          <button class="btn-print" (click)="printLegalNotice()">🖨️ Print / Save PDF</button>
+        </div>
+
+        <!-- Printable Administrative Document Sheet -->
+        <div class="printable-document-sheet" id="printable-legal-document">
+          
+          <!-- Letterhead -->
+          <div class="letterhead-header">
+            <div class="seal">🌿</div>
+            <div class="agency-details">
+              <h2>ECOTRACK ENVIRONMENTAL AGENCY</h2>
+              <p>Department of Sanitation, Municipal Waste Compliance & Public Safety</p>
+              <p style="font-size: 0.72rem; letter-spacing: 0.05em; color: #64748b; font-weight: bold; margin-top: 3px;">AUTONOMOUS CIVIC REPORTING & REMEDIATION SERVICE</p>
+            </div>
+          </div>
+
+          <hr class="header-divider" />
+
+          <!-- Reference details block -->
+          <div class="doc-meta-grid">
+            <div>
+              <p><strong>CASE REF:</strong> EC-REP-{{ selectedReportForLegal.id }}</p>
+              <p *ngIf="selectedReportForLegal.municipality_ref"><strong>MUNI REF:</strong> {{ selectedReportForLegal.municipality_ref }}</p>
+              <p><strong>DATE GENERATED:</strong> {{ legalDate }}</p>
+              <p><strong>REPORT DATE:</strong> {{ selectedReportForLegal.created_at ? (selectedReportForLegal.created_at | date:'medium') : 'Date not recorded' }}</p>
+            </div>
+            <div style="text-align: right;">
+              <p><strong>STATUS:</strong> {{ selectedReportForLegal.status || 'Pending' }}</p>
+              <p><strong>INVESTIGATOR:</strong> System Admin Portal</p>
+              <p><strong>REPORTER REF:</strong> {{ selectedReportForLegal.reporter_name || 'Anonymous' }} (#{{ selectedReportForLegal.user_id || 'Anon' }})</p>
+            </div>
+          </div>
+
+          <!-- Document Body based on type -->
+          <div *ngIf="legalDocType === 'municipal_escalation'" class="document-body">
+            <div class="document-title">
+              OFFICIAL ENVIRONMENTAL ESCALATION & CLEAN-UP COMPLAINT
+            </div>
+            
+            <p><strong>TO:</strong> Office of the Sanitation Commissioner / Local Municipal Solid Waste Management Corporation</p>
+            <p><strong>SUBJECT:</strong> Request for Urgent Waste Cleanup, Environmental Clearance, and Anti-Littering Law Enforcement</p>
+
+            <p>Dear Municipal Council / Sanitation Department,</p>
+            
+            <p>This document serves as a formal notification and civic complaint regarding an unresolved illegal dumping zone detected and verified via the EcoTrack Municipal Platform. Satellite data and physical descriptions submitted by local citizens indicate an environmental infraction that requires immediate attention.</p>
+            
+            <div class="evidence-box">
+              <h3>VERIFIED FIELD EVIDENCE & DATA LOG</h3>
+              <ul>
+                <li><strong>Type of Violation:</strong> Unauthorized Roadside/Public Space Waste Dumping</li>
+                <li><strong>Description of Infraction:</strong> {{ parseReportDetails(selectedReportForLegal.content).description }}</li>
+                <li><strong>Reported Address/Location:</strong> {{ parseReportDetails(selectedReportForLegal.content).location }}</li>
+                <li><strong>GPS Coordinates (Verified):</strong> {{ parseReportDetails(selectedReportForLegal.content).geotag }}</li>
+              </ul>
+            </div>
+
+            <p>Under local Solid Waste Management Rules and the Environmental Protection Act, local municipal bodies are legally obligated to maintain sanitation on public lands and investigate open illegal dumpings to prevent public health hazards, rodent infestation, and toxic runoff into public sewers.</p>
+            
+            <p><strong>Requested Legal Actions:</strong></p>
+            <ol>
+              <li>Dispatch specialized municipal clearing personnel to safely collect, transport, and dispose of the dump.</li>
+              <li>Instate warning signage and monitoring at the coordinates specified above to deter future offenders.</li>
+              <li>Enforce civic anti-littering and dumping fines under city penal bylaws against any identified actors.</li>
+            </ol>
+
+            <p>EcoTrack stands ready to coordinate driver dispatch or transfer audit trails to support environmental law enforcement teams. Please log the resolution in correspondence with reference case <strong>EC-REP-{{ selectedReportForLegal.id }}</strong>.</p>
+          </div>
+
+          <div *ngIf="legalDocType === 'violation_notice'" class="document-body">
+            <div class="document-title warning-title">
+              NOTICE OF VIOLATION (N.O.V.) & ENVIRONMENTAL INFRACTION PENALTY WARNING
+            </div>
+            
+            <p><strong>TO:</strong> Landowner, Occupant, or Identified Offender</p>
+            <p><strong>LOCATION INVOLVED:</strong> {{ parseReportDetails(selectedReportForLegal.content).location }}</p>
+            <p><strong>SUBJECT:</strong> Order to Cease, Desist, and Remedially Clean Illegal Dumping Site / Intent to Assess Penalties</p>
+
+            <p>This Notice of Violation is formally issued in response to a verified environmental hazard recorded at the location specified below. Photographic and GPS-tagged audit logs compiled via the EcoTrack Environmental System verify that a significant dump has been created or allowed to persist, violating public sanitary bylaws and environmental protection standards.</p>
+
+            <div class="evidence-box warning-box">
+              <h3>RECORDED EVIDENCE LOG (ADMINISTRATIVE RECORD)</h3>
+              <ul>
+                <li><strong>Offense Reference:</strong> EC-REP-{{ selectedReportForLegal.id }}</li>
+                <li><strong>Infraction Coordinates:</strong> {{ parseReportDetails(selectedReportForLegal.content).geotag }}</li>
+                <li><strong>Waste Classification:</strong> {{ selectedReportForLegal.report_type }}</li>
+                <li><strong>Audit Details:</strong> {{ parseReportDetails(selectedReportForLegal.content).description }}</li>
+              </ul>
+            </div>
+
+            <p><strong>NOTICE IS HEREBY GIVEN THAT:</strong></p>
+            <ol>
+              <li>You are required to **completely remove, clean, and legally dispose** of all waste materials at this site within **seven (7) calendar days** of the date of this notice.</li>
+              <li>If you fail to perform this remediation, the City / EcoTrack Sanitation Drivers will perform the cleanup and **all costs of remediation will be assessed directly to you** as a property tax lien or civil debt.</li>
+              <li>Under the provisions of the local Environmental Protection Code, illegal dumping is a misdemeanor. Failure to secure private lands against recurrent waste dumping or dumping on public rights-of-way carries a standard administrative fine of up to **$500 per violation day**.</li>
+            </ol>
+
+            <p>To avoid formal litigation, prosecution, and administrative fines, you must provide written proof of legal disposal or request EcoTrack cleanup driver dispatch before the expiration of the 7-day period. For disputes or assistance, contact the Administrative Clerk citing Reference Case <strong>EC-REP-{{ selectedReportForLegal.id }}</strong>.</p>
+          </div>
+
+          <!-- Signature Block -->
+          <div class="signature-section">
+            <div class="sig-block">
+              <div class="sig-line"></div>
+              <p><strong>Authorized Environmental Officer</strong></p>
+              <p>EcoTrack Enforcement Board</p>
+            </div>
+            <div class="sig-block">
+              <div class="sig-seal">OFFICIAL SEAL</div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="document-footer">
+            <p>CONFIDENTIAL & OFFICIAL ADMINISTRATIVE CORRESPONDENCE</p>
+            <p>This document is generated digitally and verified using satellite GPS telemetry. EcoTrack Inc. & Local Municipal Partners.</p>
+          </div>
+
+        </div>
+
+      </div>
     </div>
 
   </main>

@@ -58,6 +58,14 @@ export class ApiService {
     return this.http.post(`${this.apiUrl}/reports`, reportData);
   }
 
+  updateReport(reportId: number, reportData: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}/reports/${reportId}`, reportData);
+  }
+
+  forwardToMunicipality(reportId: number): Observable<any> {
+    return this.http.post(`${this.apiUrl}/reports/${reportId}/forward-to-municipality`, {});
+  }
+
   // Pickup endpoints
   getPickups(filters?: any): Observable<any> {
     let params: any = {};

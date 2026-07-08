@@ -70,7 +70,12 @@ def setup_database():
                 user_id INT NULL,
                 report_type VARCHAR(100) NOT NULL,
                 content TEXT,
-                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+                status VARCHAR(50) DEFAULT 'Pending',
+                action_notes TEXT NULL,
+                assigned_driver_id INT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,
+                FOREIGN KEY (assigned_driver_id) REFERENCES users(id) ON DELETE SET NULL
             )
         """)
         
