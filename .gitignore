@@ -46,3 +46,12 @@ Thumbs.db
 # Environment / secrets
 .env
 backend/.env
+
+# Python cache and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
