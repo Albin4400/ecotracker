@@ -108,6 +108,13 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Key Features
+
+- **Illegal Dump Report Management**: Submit and manage dump reports, with optional forwarding to the municipality.
+- **Waste Pickup Scheduling**: Users can schedule and track waste pickups.
+- **Product Store**: Browse and manage eco-friendly products.
+- **User Authentication**: Secure authentication for general users and admins.
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
