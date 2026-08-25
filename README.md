@@ -2,6 +2,15 @@
 
 EcoTrack is a smart waste management app with an Angular frontend and Flask + MySQL backend.
 
+## Project Structure
+
+Here is a high-level overview of the project structure:
+
+- **`/backend`**: Flask API server, database connection setup, migrations, and route handlers.
+  - **`/routes`**: API routing logic for pickups, products, reports, and users.
+- **`/src`**: Angular frontend application containing components, styles, and logic.
+  - **`/app`**: Core application components and pages (e.g., admin panel, dashboard).
+
 ## Backend setup
 
 ### Prerequisites
